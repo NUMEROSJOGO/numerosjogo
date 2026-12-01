@@ -13,567 +13,581 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-<!-- Checkbox de control oculto -->
-    <input type="checkbox" id="modal-toggle" class="modal-toggle" checked>
+    <!-- Selector de Modo Claro / Modo Oscuro (por defecto inicia en Modo Oscuro) -->
+    <input type="checkbox" id="theme-toggle" class="theme-toggle">
 
-    <!-- Ventana Emergente (Popup con cambio automático de anuncios) -->
-    <div class="modal-overlay">
-        <div class="modal-content">
-            <label for="modal-toggle" class="modal-close-btn" aria-label="Cerrar">&times;</label>
-            
-            <!-- Contenedor del carrusel automático -->
-            <div class="modal-slider">
-                <!-- ANUNCIO 1: Cambia 'anuncio-1.jpg' por tu primera imagen -->
-                <img src="anuncioaportesgratis.png" alt="Anuncio 1" class="modal-img slide-1">
+    <!-- Envoltorio principal para que el cambio de tema afecte toda la página -->
+    <div class="page-wrapper">
+        <!-- Checkbox de control oculto para el modal -->
+        <input type="checkbox" id="modal-toggle" class="modal-toggle" checked>
+
+        <!-- Ventana Emergente (Popup con cambio automático de anuncios) -->
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <label for="modal-toggle" class="modal-close-btn" aria-label="Cerrar">&times;</label>
                 
-                <!-- ANUNCIO 2: Cambia 'anuncio-2.jpg' por tu segunda imagen -->
-                <img src="anuncio3-bf.jpeg" alt="Anuncio 2" class="modal-img slide-2">
+                <!-- Contenedor del carrusel automático -->
+                <div class="modal-slider">
+                    <!-- ANUNCIO 1 -->
+                    <img src="anuncioaportesgratis.png" alt="Anuncio 1" class="modal-img slide-1">
+                    
+                    <!-- ANUNCIO 2 -->
+                    <img src="anuncio3-bf.jpeg" alt="Anuncio 2" class="modal-img slide-2">
+                </div>
             </div>
         </div>
-    </div>
+
         <!-- Botón flotante de WhatsApp -->
-    <a href="https://wa.me/50687038873?text=Hola,%20vengo%20de%20la%20página%20y%20quiero%20más%20información" target="_blank" class="floating-whatsapp" aria-label="Escríbenos por WhatsApp">
-        <img src="whatsapp.png" alt="WhatsApp" class="whatsapp-float-img">
-    </a>
-    <!-- Chispas doradas flotantes globales en todo el fondo de la página -->
-    <div class="gold-embers" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span>
+        <a href="https://wa.me/50687038873?text=Hola,%20vengo%20de%20la%20página%20y%20quiero%20más%20información" target="_blank" class="floating-whatsapp" aria-label="Escríbenos por WhatsApp">
+            <img src="whatsapp.png" alt="WhatsApp" class="whatsapp-float-img">
+        </a>
+
+        <!-- Siluetas tenues de árboles navideños en el fondo (sin tapar el logo central) -->
+        <div class="holiday-trees-bg" aria-hidden="true">
+            <svg class="tree-silhouette tree-left-1" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="60,12 24,68 42,68 16,112 36,112 10,154 110,154 84,112 104,112 78,68 96,68" fill="currentColor"/>
+                <rect x="52" y="154" width="16" height="20" rx="2" fill="currentColor"/>
+            </svg>
+            <svg class="tree-silhouette tree-left-2" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="60,16 26,70 43,70 18,114 37,114 14,154 106,154 83,114 102,114 77,70 94,70" fill="currentColor"/>
+                <rect x="53" y="154" width="14" height="18" rx="2" fill="currentColor"/>
+            </svg>
+            <svg class="tree-silhouette tree-right-1" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="60,12 24,68 42,68 16,112 36,112 10,154 110,154 84,112 104,112 78,68 96,68" fill="currentColor"/>
+                <rect x="52" y="154" width="16" height="20" rx="2" fill="currentColor"/>
+            </svg>
+            <svg class="tree-silhouette tree-right-2" viewBox="0 0 120 180" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="60,16 26,70 43,70 18,114 37,114 14,154 106,154 83,114 102,114 77,70 94,70" fill="currentColor"/>
+                <rect x="53" y="154" width="14" height="18" rx="2" fill="currentColor"/>
+            </svg>
+        </div>
+
+        <!-- Copos de nieve suaves cayendo en el fondo de la página -->
+        <div class="snow-flakes" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Header/Navegación con Reno Navideño 2D animado -->
+        <header class="main-header">
+            <div class="header-container">
+                <div class="logo-area">
+                    <img src="logo.jpg" alt="Logo Jogo" class="logo-img">
+                    <span class="brand-name">NUMEROS JOGO</span>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#cruceta-dia">Cruceta</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#vip">VIP</a></li>
+                        <li><a href="#aportes">Aportes</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Botón superior para alternar Modo Oscuro / Modo Claro -->
+                <label for="theme-toggle" class="theme-switch-btn" aria-label="Cambiar entre modo oscuro y modo claro">
+                    <span class="theme-icon-dark">🌙 Oscuro</span>
+                    <span class="theme-icon-light">☀️ Claro</span>
+                </label>
+            </div>
+
+            <!-- Guirnalda navideña sutil bajo la barra -->
+            <div class="holiday-garland" aria-hidden="true">
+                <span class="bulb bulb-red"></span>
+                <span class="bulb bulb-gold"></span>
+                <span class="bulb bulb-green"></span>
+                <span class="bulb bulb-red"></span>
+                <span class="bulb bulb-gold"></span>
+                <span class="bulb bulb-green"></span>
+                <span class="bulb bulb-red"></span>
+                <span class="bulb bulb-gold"></span>
+                <span class="bulb bulb-green"></span>
+            </div>
+
+            <!-- Reno Navideño 2D caminando en el borde de la barra superior -->
+            <div class="reindeer-track" aria-hidden="true">
+                <div class="reindeer-walker">
+                    <svg class="reindeer-svg" viewBox="0 0 72 48" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Cornamenta dorada -->
+                        <path class="reindeer-antlers" d="M46 11 L43 4 M43 7 L40 6 M43 6 L45 4 M50 11 L53 4 M53 7 L56 6 M53 6 L51 4" fill="none" stroke="#ffd700" stroke-width="1.6" stroke-linecap="round"/>
+
+                        <!-- Cola esponjosa -->
+                        <ellipse class="reindeer-tail" cx="12" cy="25" rx="3.2" ry="2.2" fill="#fff8dc"/>
+
+                        <!-- Pata trasera posterior -->
+                        <path class="reindeer-leg-back-1" d="M19 31 L17 43" stroke="#5c3317" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Pata trasera delantera -->
+                        <path class="reindeer-leg-back-2" d="M23 31 L25 43" stroke="#7a441e" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Cuerpo del reno -->
+                        <ellipse cx="28" cy="27" rx="13" ry="7.2" fill="#6e3d1a" stroke="#e5b84b" stroke-width="0.85"/>
+                        <!-- Pecho claro sutil -->
+                        <ellipse cx="38" cy="27" rx="5.5" ry="5.5" fill="#d9a773" opacity="0.55"/>
+
+                        <!-- Pata delantera posterior -->
+                        <path class="reindeer-leg-front-1" d="M35 31 L33 43" stroke="#5c3317" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Pata delantera delantera -->
+                        <path class="reindeer-leg-front-2" d="M39 31 L41 43" stroke="#7a441e" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Cabeza -->
+                        <circle cx="47" cy="17" r="7.5" fill="#7a441e" stroke="#e5b84b" stroke-width="0.85"/>
+                        <!-- Hocico -->
+                        <ellipse cx="53.5" cy="18.5" rx="3.8" ry="2.8" fill="#c89666"/>
+                        <!-- Orejas -->
+                        <ellipse cx="42" cy="13.5" rx="3.5" ry="1.6" transform="rotate(-20 42 13.5)" fill="#6e3d1a" stroke="#e5b84b" stroke-width="0.65"/>
+
+                        <!-- Ojo -->
+                        <circle cx="47.5" cy="15.5" r="1.35" fill="#fff8dc"/>
+                        <circle cx="47.8" cy="15.5" r="0.65" fill="#080808"/>
+
+                        <!-- Nariz roja navideña característica -->
+                        <circle class="reindeer-nose" cx="56.8" cy="18" r="2.1" fill="#ff2e2e"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <span class="badge bf-badge">🎄 ESPECIAL NAVIDEÑO • DICIEMBRE 2026 🎄</span>
+                <h1 class="hero-title-bold">
+                    <span class="hero-line-1">ASESOR Y ANALISTA</span>
+                    <span class="hero-line-2">DE LOTERÍAS</span>
+                </h1>
+                <p class="tagline">Probabilidades para distintos sorteos de la región • Edición festiva de fin de año</p>
+                <p class="tagline">¡Tica , Nica , Honduras , Dominicanas , El Salvador y Americanas y más!</p>
+                
+                <!-- Contenedor de Banderas Pequeñas -->
+                <div class="country-flags-container">
+                    <img src="tica.png" alt="Costa Rica" class="small-flag" title="Tica">
+                    <img src="nica.jpg" alt="Nicaragua" class="small-flag" title="Nica">
+                    <img src="honduras.png" alt="Honduras" class="small-flag" title="Honduras">
+                    <img src="dominicana.png" alt="República Dominicana" class="small-flag" title="Dominicanas">
+                    <img src="elsalvador.png" alt="El Salvador" class="small-flag" title="Salvadoreña">
+                    <img src="EEUU.png" alt="Estados Unidos" class="small-flag" title="Americanas">
+                    <img src="panama.png" alt="Panamá" class="small-flag" title="Panamá">
+                    <img src="colombia.png" alt="Colombia" class="small-flag" title="Colombia">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: CRUCETA DEL DÍA -->
+        <section id="cruceta-dia" class="daily-numbers-section">
+            <div class="container">
+                <h2 class="section-title holiday-title">CRUCETA DEL DÍA</h2>
+                <!-- Cambia aquí la fecha manualmente cada día -->
+                <div class="daily-date-wrapper">
+                    <span class="daily-date-badge">🎄 1 DE DICIEMBRE, 2026</span>
+                </div>
+
+                <!-- Contenedor de la Cruceta -->
+                <div class="cruceta-container">
+                    <div class="cruceta-x">
+                        <svg class="candy-canes-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <pattern id="candyStripeUniform" width="12" height="12" patternUnits="userSpaceOnUse">
+                                    <rect width="6" height="12" fill="#dc2626"/>
+                                    <rect x="6" width="6" height="12" fill="#ffffff"/>
+                                </pattern>
+                            </defs>
+
+                            <!-- Barrita recta 1 -->
+                            <line x1="48" y1="48" x2="192" y2="192"
+                                  stroke="url(#candyStripeUniform)" stroke-width="11" stroke-linecap="butt"/>
+                            <line x1="48" y1="48" x2="192" y2="192"
+                                  fill="none" stroke="#d4af37" stroke-width="1.2" stroke-linecap="butt"/>
+
+                            <!-- Barrita recta 2 -->
+                            <line x1="192" y1="48" x2="48" y2="192"
+                                  stroke="url(#candyStripeUniform)" stroke-width="11" stroke-linecap="butt"/>
+                            <line x1="192" y1="48" x2="48" y2="192"
+                                  fill="none" stroke="#d4af37" stroke-width="1.2" stroke-linecap="butt"/>
+                        </svg>
+                    </div>
+
+                    <!-- Números alrededor -->
+                    <div class="cruceta-num num-top">8</div>
+                    <div class="cruceta-num num-left">1</div>
+                    <div class="cruceta-num num-right">3</div>
+                    <div class="cruceta-num num-bottom">4</div>
+
+                    <!-- Números en las esquinas -->
+                    <div class="cruceta-num num-corner-tl">9</div>
+                    <div class="cruceta-num num-corner-tr">1</div>
+                    <div class="cruceta-num num-corner-bl">5</div>
+                    <div class="cruceta-num num-corner-br">7</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: NÚMEROS DEL DÍA (Esferas Navideñas de Árbol) -->
+        <section id="numeros-dia" class="daily-numbers-section">
+            <div class="container">
+                <h2 class="section-title holiday-title">NÚMEROS DEL DÍA</h2>
+                
+                <!-- Contenedor de Esferas Navideñas -->
+                <div class="billiard-grid">
+                    <!-- Esfera 1 -->
+                    <div class="billiard-ball ornament-red">
+                        <div class="ornament-cap"></div>
+                        <div class="ball-shine"></div>
+                        <div class="ball-number-circle">
+                            <span>40</span>
+                        </div>
+                    </div>
+
+                    <!-- Esfera 2 -->
+                    <div class="billiard-ball ornament-gold">
+                        <div class="ornament-cap"></div>
+                        <div class="ball-shine"></div>
+                        <div class="ball-number-circle">
+                            <span>91</span>
+                        </div>
+                    </div>
+
+                    <!-- Esfera 3 -->
+                    <div class="billiard-ball ornament-green">
+                        <div class="ornament-cap"></div>
+                        <div class="ball-shine"></div>
+                        <div class="ball-number-circle">
+                            <span>87</span>
+                        </div>
+                    </div>
+
+                    <!-- Esfera 4 -->
+                    <div class="billiard-ball ornament-red">
+                        <div class="ornament-cap"></div>
+                        <div class="ball-shine"></div>
+                        <div class="ball-number-circle">
+                            <span>61</span>
+                        </div>
+                    </div>
+
+                    <!-- Esfera 5 -->
+                    <div class="billiard-ball ornament-gold">
+                        <div class="ornament-cap"></div>
+                        <div class="ball-shine"></div>
+                        <div class="ball-number-circle">
+                            <span>21</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: APORTES DISPONIBLES -->
+        <section id="aportes" class="vip-section">
+            <div class="container">
+                <h2 class="section-title holiday-title">APORTES DISPONIBLES</h2>
+                <div class="daily-date-wrapper" style="text-align: center;">
+                    <span class="daily-date-badge">🎄 1 DE DICIEMBRE, 2026</span>
+                </div>
+                <p class="vip-subtitle">Probabilidad más fuerte • Toca "Ver en $USD / ₡CRC" para cambiar la moneda</p>
+                
+                <div class="vip-grid">
+                    <!-- Tarjeta 1: Sorteo TICA -->
+                    <div class="aporte-wrapper-compact">
+                        <input type="checkbox" id="flip-aporte-1" class="flip-toggle">
+                        <div class="vip-flip-inner">
+                            <!-- FRENTE: Colones (CRC) -->
+                            <div class="vip-card aporte-card-compact holiday-card aporte-holiday vip-front">
+                                <div class="card-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">🎄 APORTE NAVIDAD</span>
+                                        <label for="flip-aporte-1" class="btn-flip">Ver en $USD ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="tica.png" alt="Bandera Costa Rica" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration aporte-title">SORTEO TICA</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">₡2.000 CRC</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20TICA" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+
+                            <!-- REVERSO: Dólares (USD) -->
+                            <div class="vip-card aporte-card-compact holiday-card aporte-holiday vip-back">
+                                <div class="card-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">🎄 APORTE NAVIDAD</span>
+                                        <label for="flip-aporte-1" class="btn-flip">Ver en ₡CRC ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="tica.png" alt="Bandera Costa Rica" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration aporte-title">SORTEO TICA</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">$7 USD</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20TICA" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: Sorteo NICA -->
+                    <div class="aporte-wrapper-compact">
+                        <input type="checkbox" id="flip-aporte-2" class="flip-toggle">
+                        <div class="vip-flip-inner">
+                            <!-- FRENTE: Colones (CRC) -->
+                            <div class="vip-card aporte-card-compact holiday-card aporte-holiday vip-front">
+                                <div class="card-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">🎄 APORTE NAVIDAD</span>
+                                        <label for="flip-aporte-2" class="btn-flip">Ver en $USD ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="nica.jpg" alt="Bandera Nicaragua" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration aporte-title">SORTEO NICA</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">₡2.000 CRC</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20NICA" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+
+                            <!-- REVERSO: Dólares (USD) -->
+                            <div class="vip-card aporte-card-compact holiday-card aporte-holiday vip-back">
+                                <div class="card-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">🎄 APORTE NAVIDAD</span>
+                                        <label for="flip-aporte-2" class="btn-flip">Ver en ₡CRC ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="nica.jpg" alt="Bandera Nicaragua" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration aporte-title">SORTEO NICA</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">$7 USD</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20NICA" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                        </section>
+
+        <!-- VIP Section (Membresías VIP - Precios Regulares) -->
+        <section id="vip" class="vip-section">
+            <div class="container">
+                <h2 class="section-title holiday-title">MEMBRESÍAS VIP</h2>
+                <p class="vip-subtitle">Planes regulares • Toca "Ver en $USD / ₡CRC" para cambiar la moneda</p>
+                
+                <div class="vip-grid">
+                    <!-- Plan 7 Días -->
+                    <div class="vip-flip-wrapper">
+                        <input type="checkbox" id="flip-7" class="flip-toggle">
+                        <div class="vip-flip-inner">
+                            <!-- Frente: Colones -->
+                            <div class="vip-card bronze holiday-card vip-holiday vip-front">
+                                <div class="card-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">★ VIP NAVIDAD</span>
+                                        <label for="flip-7" class="btn-flip">Ver en $USD ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration">7 DÍAS</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">₡7.000 CRC</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20la%20membresía%20VIP%20de%207%20días%20(₡7.000%20CRC)" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+                            <!-- Reverso: Dólares -->
+                            <div class="vip-card bronze holiday-card vip-holiday vip-back">
+                                <div class="card-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">★ VIP NAVIDAD</span>
+                                        <label for="flip-7" class="btn-flip">Ver en ₡CRC ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration">7 DÍAS</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">$22 USD</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20la%20membresía%20VIP%20de%207%20días%20($22%20USD)" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plan 15 Días (Destacado) -->
+                    <div class="vip-flip-wrapper">
+                        <input type="checkbox" id="flip-15" class="flip-toggle">
+                        <div class="vip-flip-inner">
+                            <!-- Frente: Colones -->
+                            <div class="vip-card gold featured holiday-card vip-holiday vip-front">
+                                <div class="card-glow featured-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">★ VIP NAVIDAD</span>
+                                        <label for="flip-15" class="btn-flip">Ver en $USD ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration">15 DÍAS</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">₡12.500 CRC</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20la%20membresía%20VIP%20de%2015%20días%20(₡12.500%20CRC)" target="_blank" class="btn-purchase featured-btn">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+                            <!-- Reverso: Dólares -->
+                            <div class="vip-card gold featured holiday-card vip-holiday vip-back">
+                                <div class="card-glow featured-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">★ VIP NAVIDAD</span>
+                                        <label for="flip-15" class="btn-flip">Ver en ₡CRC ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration">15 DÍAS</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">$34 USD</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20la%20membresía%20VIP%20de%2015%20días%20($34%20USD)" target="_blank" class="btn-purchase featured-btn">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plan 31 Días -->
+                    <div class="vip-flip-wrapper">
+                        <input type="checkbox" id="flip-31" class="flip-toggle">
+                        <div class="vip-flip-inner">
+                            <!-- Frente: Colones -->
+                            <div class="vip-card gold holiday-card vip-holiday vip-front">
+                                <div class="card-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">★ VIP NAVIDAD</span>
+                                        <label for="flip-31" class="btn-flip">Ver en $USD ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration">31 DÍAS</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">₡20.000 CRC</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20la%20membresía%20VIP%20de%2031%20días%20(₡20.000%20CRC)" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+                            <!-- Reverso: Dólares -->
+                            <div class="vip-card gold holiday-card vip-holiday vip-back">
+                                <div class="card-glow"></div>
+                                <div class="card-content">
+                                    <div class="card-top-row">
+                                        <span class="plan-type holiday-tag-pill">★ VIP NAVIDAD</span>
+                                        <label for="flip-31" class="btn-flip">Ver en ₡CRC ↻</label>
+                                    </div>
+                                    <div class="vip-badge-container">
+                                        <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                                    </div>
+                                    <span class="duration">31 DÍAS</span>
+                                    <div class="price-container holiday-price-box">
+                                        <span class="new-price">$50 USD</span>
+                                    </div>
+                                    <a href="https://wa.me/50687038873?text=Hola,%20quiero%20la%20membresía%20VIP%20de%2031%20días%20($50%20USD)" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicios" class="features">
+            <div class="container">
+                <h2 class="section-title text-gold holiday-title">Nuestros Servicios</h2>
+                <div class="grid">
+                    <!-- Servicio 1 -->
+                    <div class="card service-card">
+                        <div class="card-glow service-glow"></div>
+                        <div class="card-content">
+                            <div class="vip-badge-container service-badge-wrap">
+                                <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                            </div>
+                            <h3>MEMBRESÍAS VIP</h3>
+                            <p>Grupo VIP en el cual los miembros obtienen las probabilidades para distintos sorteos de la región.</p>
+                        </div>
+                    </div>
+                    <!-- Servicio 2 -->
+                    <div class="card service-card">
+                        <div class="card-glow service-glow"></div>
+                        <div class="card-content">
+                            <div class="vip-badge-container service-badge-wrap">
+                                <img src="vip-badge2.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                            </div>
+                            <h3>GRUPOS GRATUITOS</h3>
+                            <p>Contamos con comunidades gratuitas, además de realizar dinámicas para todo el público.</p>
+                        </div>
+                    </div>
+                    <!-- Servicio 3 -->
+                    <div class="card service-card">
+                        <div class="card-glow service-glow"></div>
+                        <div class="card-content">
+                            <div class="vip-badge-container service-badge-wrap">
+                                <img src="vip-badge3.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
+                            </div>
+                            <h3>APORTES</h3>
+                            <p>Venta de la probabilidad más fuerte para tu sorteo de preferencia, además de la lista del VIP para brindar garantías en caso de que no salga el número (2 días máximo).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contacto">
+            <div class="footer-container">
+                <div class="footer-logo-area">
+                    <img src="logo.jpg" alt="Logo Jogo" class="footer-logo-img">
+                    <span class="footer-brand-name">NUMEROS JOGO</span>
+                    <p class="footer-phrase">🎄 ¡Felices Fiestas! • Asesor y analista de loterías</p>
+                </div>
+                
+                <!-- Redes Sociales con imágenes locales -->
+                <div class="social-links">
+                    <a href="https://wa.me/50687038873" target="_blank" class="social-item" title="WhatsApp">
+                        <img src="whatsapp.png" alt="WhatsApp" class="social-logo">
+                    </a>
+                    <a href="https://www.instagram.com/numerojogo/" target="_blank" class="social-item" title="Instagram">
+                        <img src="instagram.png" alt="Instagram" class="social-logo">
+                    </a>
+                    <a href="https://www.facebook.com/NUMEROSJOGO/?rdid=jLVD00ZidaPzXvf7" target="_blank" class="social-item" title="Facebook">
+                        <img src="facebook.png" alt="Facebook" class="social-logo">
+                    </a>
+                    <a href="https://www.youtube.com/@NUMEROSJOGO" target="_blank" class="social-item" title="YouTube">
+                        <img src="youtube.png" alt="YouTube" class="social-logo">
+                    </a>
+                    <a href="https://www.tiktok.com/@numerosjogo" target="_blank" class="social-item" title="TikTok">
+                        <img src="tiktok.png" alt="TikTok" class="social-logo">
+                    </a>
+                </div>
+            </div>
+        </footer>
     </div>
-
-    <!-- Header/Navegación con Gato Negro 2D animado -->
-    <header class="main-header">
-        <div class="header-container">
-            <div class="logo-area">
-                <img src="logo.jpg" alt="Logo Jogo" class="logo-img">
-                <span class="brand-name">NUMEROS JOGO</span>
-            </div>
-           <nav class="main-nav">
-                <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#cruceta-dia">Cruceta</a></li>
-                    <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#vip">VIP</a></li>
-                    <li><a href="#aportes">Aportes</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-            </nav>
-        </div>
-
-        <!-- Gato Negro 2D caminando en el borde de la barra superior -->
-        <div class="black-cat-track" aria-hidden="true">
-            <div class="black-cat-walker">
-                <svg class="cat-svg" viewBox="0 0 64 44" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Cola ondulante -->
-                    <path class="cat-tail" d="M13 27 C4 25, 2 15, 9 10" fill="none" stroke="#080808" stroke-width="3.2" stroke-linecap="round"/>
-                    <path class="cat-tail" d="M13 27 C4 25, 2 15, 9 10" fill="none" stroke="#e5b84b" stroke-width="0.7" stroke-linecap="round" opacity="0.6"/>
-                    
-                    <!-- Pata trasera posterior -->
-                    <path class="cat-leg-back-1" d="M19 29 L16 41" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
-                    <!-- Pata trasera delantera -->
-                    <path class="cat-leg-back-2" d="M23 29 L25 41" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
-                    
-                    <!-- Cuerpo estilizado -->
-                    <ellipse cx="28" cy="26" rx="12.5" ry="7.2" fill="#080808" stroke="#e5b84b" stroke-width="0.85"/>
-                    
-                    <!-- Pata delantera posterior -->
-                    <path class="cat-leg-front-1" d="M35 29 L33 41" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
-                    <!-- Pata delantera delantera -->
-                    <path class="cat-leg-front-2" d="M39 29 L41 41" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
-                    
-                    <!-- Cabeza -->
-                    <circle cx="44" cy="17" r="7.8" fill="#080808" stroke="#e5b84b" stroke-width="0.85"/>
-                    <!-- Orejas puntiagudas -->
-                    <polygon points="38,12 40,3 43,10" fill="#080808" stroke="#e5b84b" stroke-width="0.75"/>
-                    <polygon points="45,10 49,3 50,12" fill="#080808" stroke="#e5b84b" stroke-width="0.75"/>
-                    <!-- Ojos dorados brillantes -->
-                    <ellipse cx="42.5" cy="16.5" rx="1.2" ry="1.7" fill="#ffd700"/>
-                    <ellipse cx="47" cy="16.5" rx="1.2" ry="1.7" fill="#ffd700"/>
-                </svg>
-            </div>
-        </div>
-    </header>
-
-<!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="hero-content">
-            <span class="badge bf-badge">★ BLACK FRIDAY • NOVIEMBRE ★</span>
-            <h1>ASESOR Y ANALISTA DE LOTERÍAS</h1>
-            <p class="tagline">Probabilidades para distintos sorteos de la región</p>
-            <p class="tagline">¡Tica , Nica , Honduras , Dominicanas , El Salvador y Americanas y más!</p>
-            
-            <!-- Contenedor de Banderas Pequeñas -->
-            <div class="country-flags-container">
-                <img src="tica.png" alt="Costa Rica" class="small-flag" title="Tica">
-                <img src="nica.jpg" alt="Nicaragua" class="small-flag" title="Nica">
-                <img src="honduras.png" alt="Honduras" class="small-flag" title="Honduras">
-                <img src="dominicana.png" alt="República Dominicana" class="small-flag" title="Dominicanas">
-                <img src="elsalvador.png" alt="El Salvador" class="small-flag" title="Salvadoreña">
-                <img src="EEUU.png" alt="Estados Unidos" class="small-flag" title="Americanas">
-                <img src="panama.png" alt="Panamá" class="small-flag" title="Panamá">
-                <img src="colombia.png" alt="Colombia" class="small-flag" title="Colombia">
-            </div>
-        </div>
-    </section>
-    <!-- SECCIÓN: CRUCETA DEL DÍA (con fecha y con X animada) -->
-    <section id="cruceta-dia" class="daily-numbers-section">
-        <div class="container">
-            <h2 class="section-title">CRUCETA DEL DÍA</h2>
-            <!-- Cambia aquí la fecha manualmente cada día -->
-            <div class="daily-date-wrapper">
-                <span class="daily-date-badge">📅 30  DE NOVIEMBRE, 2026</span>
-            </div>
-
-            <!-- Contenedor de la Cruceta -->
-            <div class="cruceta-container">
-                <!-- X Roja central con movimiento -->
-                <div class="cruceta-x">
-                    <div class="x-bar x-bar-1"></div>
-                    <div class="x-bar x-bar-2"></div>
-                </div>
-
-                <!-- Números alrededor -->
-                <div class="cruceta-num num-top">9</div>
-                <div class="cruceta-num num-left">9</div>
-                <div class="cruceta-num num-right">8</div>
-                <div class="cruceta-num num-bottom">7</div>
-
-                <!-- Números en las esquinas -->
-                <div class="cruceta-num num-corner-tl">8</div>
-                <div class="cruceta-num num-corner-tr">7</div>
-                <div class="cruceta-num num-corner-bl">6</div>
-                <div class="cruceta-num num-corner-br">5</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECCIÓN: NÚMEROS DEL DÍA (Bolas de Billar) -->
-    <section id="numeros-dia" class="daily-numbers-section">
-        <div class="container">
-            <h2 class="section-title">NÚMEROS DEL DÍA</h2>
-            
-            <!-- Contenedor de las 4 Bolas de Billar -->
-            <div class="billiard-grid">
-                
-                <!-- Bola 1 -->
-                <div class="billiard-ball">
-                    <div class="ball-shine"></div>
-                    <div class="ball-number-circle">
-                        <span>07</span>
-                    </div>
-                </div>
-
-                <!-- Bola 2 -->
-                <div class="billiard-ball">
-                    <div class="ball-shine"></div>
-                    <div class="ball-number-circle">
-                        <span>38</span>
-                    </div>
-                </div>
-
-                <!-- Bola 3 -->
-                <div class="billiard-ball">
-                    <div class="ball-shine"></div>
-                    <div class="ball-number-circle">
-                        <span>31</span>
-                    </div>
-                </div>
-
-                <!-- Bola 4 -->
-                <div class="billiard-ball">
-                    <div class="ball-shine"></div>
-                    <div class="ball-number-circle">
-                        <span>51</span>
-                    </div>
-                </div>
-                <!-- Bola 5 -->
-                <div class="billiard-ball">
-                    <div class="ball-shine"></div>
-                    <div class="ball-number-circle">
-                        <span>71</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-<!-- SECCIÓN: APORTES DISPONIBLES -->
-    <section id="aportes" class="vip-section">
-        <div class="container">
-            <h2 class="section-title">APORTES DISPONIBLES</h2>
-            <div class="daily-date-wrapper" style="text-align: center;">
-                <span class="daily-date-badge">📅 30 DE NOVIEMBRE, 2026</span>
-            </div>
-            <p class="vip-subtitle">Probabilidad más fuerte • Toca "Ver en $USD / ₡CRC" para cambiar la moneda</p>
-            
-            <div class="vip-grid">
-                
-                             
-                                <!-- Tarjeta 2: Sorteo TICA -->
-                <div class="aporte-wrapper-compact">
-                    <input type="checkbox" id="flip-aporte-2" class="flip-toggle">
-                    <div class="vip-flip-inner">
-                        
-                        <!-- FRENTE: Colones (CRC) -->
-                        <div class="vip-card aporte-card-compact vip-front" style="background-image: linear-gradient(145deg, rgba(14, 12, 8, 0.88) 0%, rgba(5, 4, 2, 0.94) 100%), url('tu-foto-pais-2.jpg');">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">APORTE PARA</span>
-                                    <label for="flip-aporte-2" class="btn-flip">Ver en $USD ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="tica.png" alt="Insignia Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration aporte-title">SORTEO TICA</span>
-                                <div class="price-container">
-                                    <span class="new-price">₡2.000 CRC</span>
-                                </div>
-                                <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20TICA" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-
-                        <!-- REVERSO: Dólares (USD) -->
-                        <div class="vip-card aporte-card-compact vip-back" style="background-image: linear-gradient(145deg, rgba(14, 12, 8, 0.88) 0%, rgba(5, 4, 2, 0.94) 100%), url('tu-foto-pais-2.jpg');">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">APORTE PARA</span>
-                                    <label for="flip-aporte-2" class="btn-flip">Ver en ₡CRC ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="tica.png" alt="Insignia Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration aporte-title">SORTEO TICA</span>
-                                <div class="price-container">
-                                    <span class="new-price">$7 USD</span>
-                                </div>
-                                <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20TICA" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                                                <!-- Tarjeta 3: Sorteo NICA -->
-                <div class="aporte-wrapper-compact">
-                    <input type="checkbox" id="flip-aporte-3" class="flip-toggle">
-                    <div class="vip-flip-inner">
-                        
-                        <!-- FRENTE: Colones (CRC) -->
-                        <div class="vip-card aporte-card-compact vip-front" style="background-image: linear-gradient(145deg, rgba(14, 12, 8, 0.88) 0%, rgba(5, 4, 2, 0.94) 100%), url('tu-foto-pais-2.jpg');">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">APORTE PARA</span>
-                                    <label for="flip-aporte-3" class="btn-flip">Ver en $USD ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="nica.jpg" alt="Insignia Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration aporte-title">SORTEO NICA</span>
-                                <div class="price-container">
-                                    <span class="new-price">₡2.000 CRC</span>
-                                </div>
-                                <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20NICA" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-
-                        <!-- REVERSO: Dólares (USD) -->
-                        <div class="vip-card aporte-card-compact vip-back" style="background-image: linear-gradient(145deg, rgba(14, 12, 8, 0.88) 0%, rgba(5, 4, 2, 0.94) 100%), url('tu-foto-pais-2.jpg');">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">APORTE PARA</span>
-                                    <label for="flip-aporte-3" class="btn-flip">Ver en ₡CRC ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="nica.jpg" alt="Insignia Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration aporte-title">SORTEO NICA</span>
-                                <div class="price-container">
-                                    <span class="new-price">$7 USD</span>
-                                </div>
-                                <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20NICA" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                                <!-- Tarjeta 1: Sorteo HONDURAS -->
-                <div class="aporte-wrapper-compact">
-                    <input type="checkbox" id="flip-aporte-1" class="flip-toggle">
-                    <div class="vip-flip-inner">
-                        
-                        <!-- FRENTE: Colones (CRC) -->
-                        <div class="vip-card aporte-card-compact vip-front" style="background-image: linear-gradient(145deg, rgba(14, 12, 8, 0.88) 0%, rgba(5, 4, 2, 0.94) 100%), url('tu-foto-pais-2.jpg');">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">APORTE PARA</span>
-                                    <label for="flip-aporte-1" class="btn-flip">Ver en $USD ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="honduras.png" alt="Insignia Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration aporte-title">SORTEO HONDURAS</span>
-                                <div class="price-container">
-                                    <span class="new-price">₡2.000 CRC</span>
-                                </div>
-                                <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20HONDURAS" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-
-                        <!-- REVERSO: Dólares (USD) -->
-                        <div class="vip-card aporte-card-compact vip-back" style="background-image: linear-gradient(145deg, rgba(14, 12, 8, 0.88) 0%, rgba(5, 4, 2, 0.94) 100%), url('tu-foto-pais-2.jpg');">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">APORTE PARA</span>
-                                    <label for="flip-aporte-1" class="btn-flip">Ver en ₡CRC ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="honduras.png" alt="Insignia Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration aporte-title">SORTEO HONDURAS</span>
-                                <div class="price-container">
-                                    <span class="new-price">$7 USD</span>
-                                </div>
-                                <a href="https://wa.me/50687038873?text=Hola,%20quiero%20comprar%20el%20aporte%20de%20HONDURAS" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-
-                   </section>
-    <!-- VIP Section (Membresías VIP) -->
-    <section id="vip" class="vip-section">
-        <div class="container">
-            <h2 class="section-title">MEMBRESÍAS VIP</h2>
-            <p class="vip-subtitle">Edición Especial • Toca "Ver en $USD / ₡CRC" para cambiar la moneda</p>
-            
-            <div class="vip-grid">
-                <!-- Plan 7 Días -->
-                <div class="vip-flip-wrapper">
-                    <input type="checkbox" id="flip-7" class="flip-toggle">
-                    <div class="vip-flip-inner">
-                        <!-- Frente: Colones -->
-                        <div class="vip-card bronze vip-front">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">MEMBRESÍA</span>
-                                    <label for="flip-7" class="btn-flip">Ver en $USD ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration">7 DÍAS</span>
-                                <div class="price-container">
-                                    <span class="old-price">₡7.000 CRC</span>
-                                    <span class="new-price">₡5.000 CRC</span>
-                                    <span class="promo-badge bf-tag">BLACK FRIDAY</span>
-                                </div>
-                                <a href="https://wa.me/50687038873" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-                        <!-- Reverso: Dólares -->
-                        <div class="vip-card bronze vip-back">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">MEMBRESÍA</span>
-                                    <label for="flip-7" class="btn-flip">Ver en ₡CRC ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration">7 DÍAS</span>
-                                <div class="price-container">
-                                    <span class="old-price">$22 USD</span>
-                                    <span class="new-price">$17 USD</span>
-                                    <span class="promo-badge bf-tag">BLACK FRIDAY</span>
-                                </div>
-                                <a href="https://wa.me/50687038873" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Plan 15 Días (Destacado con Descuento Black Friday) -->
-                <div class="vip-flip-wrapper">
-                    <input type="checkbox" id="flip-15" class="flip-toggle">
-                    <div class="vip-flip-inner">
-                        <!-- Frente: Colones -->
-                        <div class="vip-card gold featured vip-front">
-                            <div class="card-glow featured-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">MEMBRESÍA</span>
-                                    <label for="flip-15" class="btn-flip">Ver en $USD ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration">15 DÍAS</span>
-                                <div class="price-container">
-                                    <span class="old-price">₡12.500 CRC</span>
-                                    <span class="new-price">₡7.000 CRC</span>
-                                    <span class="promo-badge bf-tag">BLACK FRIDAY</span>
-                                </div>
-                                <a href="https://wa.me/50687038873" target="_blank" class="btn-purchase featured-btn">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-                        <!-- Reverso: Dólares -->
-                        <div class="vip-card gold featured vip-back">
-                            <div class="card-glow featured-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">MEMBRESÍA</span>
-                                    <label for="flip-15" class="btn-flip">Ver en ₡CRC ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration">15 DÍAS</span>
-                                <div class="price-container">
-                                    <span class="old-price">$34 USD</span>
-                                    <span class="new-price">$22 USD</span>
-                                    <span class="promo-badge bf-tag">BLACK FRIDAY</span>
-                                </div>
-                                <a href="https://wa.me/50687038873" target="_blank" class="btn-purchase featured-btn">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Plan 31 Días -->
-                <div class="vip-flip-wrapper">
-                    <input type="checkbox" id="flip-31" class="flip-toggle">
-                    <div class="vip-flip-inner">
-                        <!-- Frente: Colones -->
-                        <div class="vip-card gold vip-front">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">MEMBRESÍA</span>
-                                    <label for="flip-31" class="btn-flip">Ver en $USD ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration">31 DÍAS</span>
-                                <div class="price-container">
-                                    <span class="old-price">₡20.000 CRC</span>
-                                    <span class="new-price">₡10.000 CRC</span>
-                                    <span class="promo-badge bf-tag">BLACK FRIDAY</span>
-                                </div>
-                                <a href="https://wa.me/50687038873" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-                        <!-- Reverso: Dólares -->
-                        <div class="vip-card gold vip-back">
-                            <div class="card-glow"></div>
-                            <div class="card-content">
-                                <div class="card-top-row">
-                                    <span class="plan-type">MEMBRESÍA</span>
-                                    <label for="flip-31" class="btn-flip">Ver en ₡CRC ↻</label>
-                                </div>
-                                <div class="vip-badge-container">
-                                    <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                                </div>
-                                <span class="duration">31 DÍAS</span>
-                                <div class="price-container">
-                                    <span class="old-price">$50 USD</span>
-                                    <span class="new-price">$27 USD</span>
-                                    <span class="promo-badge bf-tag">BLACK FRIDAY</span>
-                                </div>
-                                <a href="https://wa.me/50687038873" target="_blank" class="btn-purchase">¡Comprar con WhatsApp!</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="servicios" class="features">
-        <div class="container">
-            <h2 class="section-title text-gold">Nuestros Servicios</h2>
-            <div class="grid">
-                <!-- Servicio 1 -->
-                <div class="card service-card">
-                    <div class="card-glow service-glow"></div>
-                    <div class="card-content">
-                        <!-- Insignia VIP -->
-                        <div class="vip-badge-container service-badge-wrap">
-                            <img src="vip-badge.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                        </div>
-                        <h3>MEMBRESÍAS VIP</h3>
-                        <p>Grupo VIP en el cual los miembros obtienen las probabilidades para distintos sorteos de la región.</p>
-                    </div>
-                </div>
-                <!-- Servicio 2 -->
-                <div class="card service-card">
-                    <div class="card-glow service-glow"></div>
-                    <div class="card-content">
-                        <!-- Insignia VIP -->
-                        <div class="vip-badge-container service-badge-wrap">
-                            <img src="vip-badge2.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                        </div>
-                        <h3>GRUPOS GRATUITOS</h3>
-                        <p>Contamos con comunidades gratuitas , además de realizar dinámicas para todo el público.</p>
-                    </div>
-                </div>
-                <!-- Servicio 3 -->
-                <div class="card service-card">
-                    <div class="card-glow service-glow"></div>
-                    <div class="card-content">
-                        <!-- Insignia VIP -->
-                        <div class="vip-badge-container service-badge-wrap">
-                            <img src="vip-badge3.jpg" alt="Insignia VIP Jogo" class="vip-card-badge">
-                        </div>
-                        <h3>APORTES</h3>
-                        <p>Venta de la probabilidad más fuerte para tu sorteo de preferencia , además de la lista del VIP para brindar garantías en caso de que no salga el número (2 días máximo).</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contacto">
-        <div class="footer-container">
-            <div class="footer-logo-area">
-                <img src="logo.jpg" alt="Logo Jogo" class="footer-logo-img">
-                <span class="footer-brand-name">NUMEROS JOGO</span>
-                <p class="footer-phrase">Asesor y analista de loterías</p>
-            </div>
-            
-            <!-- Redes Sociales con imágenes locales -->
-            <div class="social-links">
-                <a href="https://wa.me/50687038873" target="_blank" class="social-item" title="WhatsApp">
-                    <img src="whatsapp.png" alt="WhatsApp" class="social-logo">
-                </a>
-                <a href="https://www.instagram.com/numerojogo/" target="_blank" class="social-item" title="Instagram">
-                    <img src="instagram.png" alt="Instagram" class="social-logo">
-                </a>
-                <a href="https://www.facebook.com/NUMEROSJOGO/?rdid=jLVD00ZidaPzXvf7" target="_blank" class="social-item" title="Facebook">
-                    <img src="facebook.png" alt="Facebook" class="social-logo">
-                </a>
-                <a href="https://www.youtube.com/@NUMEROSJOGO" target="_blank" class="social-item" title="YouTube">
-                    <img src="youtube.png" alt="YouTube" class="social-logo">
-                </a>
-                <a href="https://www.tiktok.com/@numerosjogo" target="_blank" class="social-item" title="TikTok">
-                    <img src="tiktok.png" alt="TikTok" class="social-logo">
-                </a>
-            </div>
-        </div>
-    </footer>
 </body>
 </html>
