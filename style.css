@@ -627,9 +627,12 @@ body {
 }
 
 .vip-holiday {
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, #dc2626 0%, #ffd700 50%, #dc2626 100%) 1;
     box-shadow:
         0 20px 45px rgba(0, 0, 0, 0.82),
-        inset 0 1px 0 rgba(255, 248, 220, 0.1);
+        0 0 18px rgba(220, 38, 38, 0.14),
+        inset 0 1px 0 rgba(255, 248, 220, 0.12);
 }
 
 .aporte-holiday {
@@ -1206,25 +1209,49 @@ footer {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 85px;
+    min-height: 96px;
     background: linear-gradient(135deg, rgba(30, 24, 12, 0.75) 0%, rgba(12, 9, 3, 0.9) 100%);
     border: 1px solid rgba(229, 184, 75, 0.4);
     border-radius: 14px;
-    padding: 0.5rem 1rem;
+    padding: 0.6rem 1rem;
     width: 100%;
     box-shadow: inset 0 1px 5px rgba(255, 215, 0, 0.2), 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+.old-price {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #b8b2a6;
+    text-decoration: line-through;
+    text-decoration-color: rgba(239, 68, 68, 0.8);
+    opacity: 0.88;
+    margin-bottom: 0.15rem;
+    letter-spacing: 0.3px;
 }
 
 .new-price {
     font-size: 2rem;
     font-weight: 900;
-    margin: 0.1rem 0;
+    margin: 0.08rem 0;
     background: linear-gradient(180deg, #ffffff 8%, #fff1b8 44%, #ffd700 76%, #b8860b 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 0.5px rgba(255, 241, 184, 0.35);
     filter: contrast(1.24) saturate(1.22) drop-shadow(0 0 12px rgba(255, 215, 0, 0.52));
     letter-spacing: -0.5px;
+}
+
+.promo-badge.bf-tag {
+    background: linear-gradient(135deg, #450a0a 0%, #241806 100%);
+    color: #fff6d6;
+    border: 1px solid rgba(220, 38, 38, 0.65);
+    font-size: 0.66rem;
+    font-weight: 800;
+    padding: 0.22rem 0.72rem;
+    border-radius: 4px;
+    margin-top: 0.32rem;
+    letter-spacing: 0.9px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
 }
 
 /* =========================================================
@@ -1463,11 +1490,11 @@ footer {
 }
 
 /* =========================================================
-   MODO CLARO (LIMPIO, CLARO, FORMAL Y SIN TONO CAFÉ)
+   MODO CLARO (LIMPIO, CLARO, FORMAL Y UNIFICADO EN ORO + CARBÓN)
    ========================================================= */
 .theme-toggle:checked ~ .page-wrapper {
-    background: linear-gradient(180deg, #fcfbf8 0%, #f7f4ec 58%, #f1ede2 100%);
-    color: #14120e;
+    background: linear-gradient(180deg, #fcfaf5 0%, #f6f2e8 55%, #efe9da 100%);
+    color: #161410;
 }
 
 .theme-toggle:checked ~ .page-wrapper::after {
@@ -1476,45 +1503,45 @@ footer {
 
 .theme-toggle:checked ~ .page-wrapper::before {
     opacity: 0.035;
-    filter: grayscale(100%) contrast(0.95);
+    filter: grayscale(60%) brightness(0.95);
 }
 
 .theme-toggle:checked ~ .page-wrapper .tree-silhouette {
-    color: rgba(20, 18, 14, 0.055);
+    color: rgba(138, 93, 8, 0.08);
     filter: none;
 }
 
 .theme-toggle:checked ~ .page-wrapper .main-header {
-    background: rgba(255, 255, 253, 0.98);
-    border-bottom: 1.5px solid rgba(212, 175, 55, 0.35);
-    box-shadow: 0 2px 12px rgba(20, 18, 14, 0.04);
+    background: rgba(255, 255, 252, 0.98);
+    border-bottom: 1.5px solid rgba(180, 142, 42, 0.35);
+    box-shadow: 0 2px 12px rgba(22, 20, 16, 0.04);
 }
 
 .theme-toggle:checked ~ .page-wrapper .brand-name,
 .theme-toggle:checked ~ .page-wrapper .footer-brand-name {
     background: none;
     -webkit-background-clip: border-box;
-    -webkit-text-fill-color: #14120e;
-    color: #14120e;
-    filter: none;
+    -webkit-text-fill-color: #161410;
+    color: #161410;
+    filter: contrast(1.15) drop-shadow(0 1px 2px rgba(138, 93, 8, 0.16));
 }
 
 .theme-toggle:checked ~ .page-wrapper .main-nav a {
-    color: #26231d;
+    color: #2b2720;
     font-weight: 700;
 }
 
 .theme-toggle:checked ~ .page-wrapper .main-nav a:hover,
 .theme-toggle:checked ~ .page-wrapper .main-nav a:focus {
-    color: #000000;
+    color: #8a5d08;
     text-shadow: none;
 }
 
 .theme-toggle:checked ~ .page-wrapper .theme-switch-btn {
-    background: #14120e;
-    color: #ffffff;
+    background: #161410;
+    color: #f3d27a;
     border-color: rgba(212, 175, 55, 0.65);
-    box-shadow: 0 2px 8px rgba(20, 18, 14, 0.1);
+    box-shadow: 0 2px 8px rgba(22, 20, 16, 0.1);
 }
 
 .theme-toggle:checked ~ .page-wrapper .theme-icon-dark {
@@ -1531,64 +1558,62 @@ footer {
 
 .theme-toggle:checked ~ .page-wrapper .badge.bf-badge {
     background: #ffffff;
-    color: #14120e;
-    border-color: rgba(212, 175, 55, 0.48);
-    box-shadow: 0 2px 10px rgba(20, 18, 14, 0.04);
+    color: #161410;
+    border-color: rgba(180, 142, 42, 0.45);
+    box-shadow: 0 2px 8px rgba(22, 20, 16, 0.04);
 }
 
 .theme-toggle:checked ~ .page-wrapper .hero h1.hero-title-bold {
     background: none;
     -webkit-background-clip: border-box;
-    -webkit-text-fill-color: #14120e;
+    -webkit-text-fill-color: #161410;
     -webkit-text-stroke: 0;
-    color: #14120e;
-    filter: contrast(1.18) drop-shadow(0 2px 6px rgba(20, 18, 14, 0.08));
+    color: #161410;
+    filter: contrast(1.2) drop-shadow(0 2px 6px rgba(22, 20, 16, 0.1));
 }
 
 .theme-toggle:checked ~ .page-wrapper .hero h1.hero-title-bold .hero-line-2 {
-    color: #1f1c16;
-    -webkit-text-fill-color: #1f1c16;
-    filter: none;
+    color: #8a5d08;
+    -webkit-text-fill-color: #8a5d08;
+    filter: contrast(1.2) saturate(1.12) drop-shadow(0 2px 6px rgba(138, 93, 8, 0.18));
 }
 
 .theme-toggle:checked ~ .page-wrapper .tagline {
-    color: #3f3a32;
+    color: #3d382f;
     font-weight: 600;
 }
 
 .theme-toggle:checked ~ .page-wrapper .section-title {
     background: none;
     -webkit-background-clip: border-box;
-    -webkit-text-fill-color: #14120e;
-    color: #14120e;
-    filter: contrast(1.15) drop-shadow(0 1px 4px rgba(20, 18, 14, 0.06));
+    -webkit-text-fill-color: #161410;
+    color: #161410;
+    filter: contrast(1.18) drop-shadow(0 1px 4px rgba(22, 20, 16, 0.08));
 }
 
 .theme-toggle:checked ~ .page-wrapper .holiday-title::after {
-    -webkit-text-fill-color: #c9a227;
-    color: #c9a227;
+    -webkit-text-fill-color: #8a5d08;
 }
 
 .theme-toggle:checked ~ .page-wrapper .vip-subtitle {
-    color: #3f3a32;
+    color: #5c4616;
     font-weight: 700;
 }
 
 .theme-toggle:checked ~ .page-wrapper .daily-date-badge {
     background: #ffffff;
-    color: #14120e;
-    border-color: rgba(212, 175, 55, 0.45);
-    box-shadow: 0 2px 10px rgba(20, 18, 14, 0.04);
+    color: #161410;
+    border-color: rgba(180, 142, 42, 0.45);
+    box-shadow: 0 2px 10px rgba(22, 20, 16, 0.04);
 }
 
 .theme-toggle:checked ~ .page-wrapper .num-top,
 .theme-toggle:checked ~ .page-wrapper .num-left,
 .theme-toggle:checked ~ .page-wrapper .num-right,
 .theme-toggle:checked ~ .page-wrapper .num-bottom {
-    color: #14120e;
-    -webkit-text-stroke: 2px #ffffff;
-    paint-order: stroke fill;
-    filter: drop-shadow(0 2px 6px rgba(20, 18, 14, 0.18));
+    color: #161410;
+    -webkit-text-stroke: 0.7px #ffffff;
+    filter: contrast(1.25) drop-shadow(0 0 8px #ffffff) drop-shadow(0 2px 6px rgba(22, 20, 16, 0.22));
     text-shadow: 0 0 10px #ffffff;
 }
 
@@ -1598,104 +1623,113 @@ footer {
 .theme-toggle:checked ~ .page-wrapper .num-corner-br {
     background: none;
     -webkit-background-clip: border-box;
-    -webkit-text-fill-color: #14120e;
-    -webkit-text-stroke: 2px #ffffff;
-    paint-order: stroke fill;
-    color: #14120e;
-    text-shadow: 0 0 10px #ffffff;
-    filter: drop-shadow(0 2px 6px rgba(20, 18, 14, 0.2));
+    -webkit-text-fill-color: #8a5d08;
+    -webkit-text-stroke: 0.6px #ffffff;
+    color: #8a5d08;
+    filter: contrast(1.24) saturate(1.16) drop-shadow(0 0 8px #ffffff) drop-shadow(0 2px 6px rgba(138, 93, 8, 0.22));
 }
 
 .theme-toggle:checked ~ .page-wrapper .vip-card,
 .theme-toggle:checked ~ .page-wrapper .card {
     background: #ffffff;
-    color: #14120e;
-    border: 1.5px solid rgba(212, 175, 55, 0.36);
-    box-shadow: 0 8px 20px rgba(20, 18, 14, 0.05);
+    color: #161410;
+    border: 1.5px solid rgba(180, 142, 42, 0.35);
+    box-shadow: 0 8px 20px rgba(22, 20, 16, 0.05);
 }
 
 .theme-toggle:checked ~ .page-wrapper .vip-card:hover,
 .theme-toggle:checked ~ .page-wrapper .card:hover {
-    border-color: #d4af37;
-    box-shadow: 0 12px 24px rgba(20, 18, 14, 0.08);
+    border-color: #8a5d08;
+    box-shadow: 0 12px 24px rgba(22, 20, 16, 0.08);
 }
 
 .theme-toggle:checked ~ .page-wrapper .holiday-card,
 .theme-toggle:checked ~ .page-wrapper .vip-holiday.holiday-card {
-    border-top: 3px solid #d4af37;
+    border-top: 3px solid #dc2626;
 }
 
 .theme-toggle:checked ~ .page-wrapper .plan-type {
-    color: #3f3a32;
+    color: #4a453c;
 }
 
+/* Pestañas uniformes y limpias en Modo Claro */
 .theme-toggle:checked ~ .page-wrapper .holiday-tag-pill,
 .theme-toggle:checked ~ .page-wrapper .aporte-holiday .holiday-tag-pill,
 .theme-toggle:checked ~ .page-wrapper .vip-holiday .holiday-tag-pill {
-    color: #14120e !important;
-    background: #f7f4ec;
-    border: 1px solid rgba(212, 175, 55, 0.42);
+    color: #161410 !important;
+    background: #f8f4ea;
+    border: 1px solid rgba(180, 142, 42, 0.42);
     box-shadow: none;
 }
 
 .theme-toggle:checked ~ .page-wrapper .duration {
     background: none;
     -webkit-background-clip: border-box;
-    -webkit-text-fill-color: #14120e;
-    color: #14120e;
-    filter: none;
+    -webkit-text-fill-color: #161410;
+    color: #161410;
+    filter: contrast(1.18) drop-shadow(0 1px 4px rgba(22, 20, 16, 0.08));
 }
 
 .theme-toggle:checked ~ .page-wrapper .price-container,
 .theme-toggle:checked ~ .page-wrapper .holiday-price-box {
-    background: #ffffff !important;
-    border: 1.5px solid rgba(212, 175, 55, 0.42) !important;
-    box-shadow: 0 3px 10px rgba(20, 18, 14, 0.04);
+    background: #fcfaf4 !important;
+    border: 1.5px solid rgba(180, 142, 42, 0.38) !important;
+    box-shadow: none;
+}
+
+.theme-toggle:checked ~ .page-wrapper .old-price {
+    color: #78716c;
 }
 
 .theme-toggle:checked ~ .page-wrapper .new-price {
     background: none;
     -webkit-background-clip: border-box;
-    -webkit-text-fill-color: #14120e;
-    -webkit-text-stroke: 0;
-    color: #14120e;
-    filter: none;
+    -webkit-text-fill-color: #8a5d08;
+    color: #8a5d08;
+    filter: contrast(1.2) saturate(1.14) drop-shadow(0 2px 6px rgba(138, 93, 8, 0.16));
+}
+
+.theme-toggle:checked ~ .page-wrapper .promo-badge.bf-tag {
+    background: #7f1d1d;
+    color: #fff8dc;
+    border-color: #dc2626;
+    box-shadow: none;
 }
 
 .theme-toggle:checked ~ .page-wrapper .btn-flip {
-    background: #f7f4ec;
-    color: #14120e;
-    border-color: rgba(212, 175, 55, 0.45);
+    background: #f8f4ea;
+    color: #161410;
+    border-color: rgba(180, 142, 42, 0.45);
     box-shadow: none;
 }
 
 .theme-toggle:checked ~ .page-wrapper .btn-flip:hover {
-    background: #14120e;
-    color: #ffffff;
+    background: #161410;
+    color: #f3d27a;
 }
 
 .theme-toggle:checked ~ .page-wrapper .features {
     background: #f5f1e6;
-    border-top: 1.5px solid rgba(212, 175, 55, 0.28);
+    border-top: 1px solid rgba(180, 142, 42, 0.25);
 }
 
 .theme-toggle:checked ~ .page-wrapper .card h3 {
-    color: #14120e;
+    color: #161410;
     font-weight: 800;
 }
 
 .theme-toggle:checked ~ .page-wrapper .card p,
 .theme-toggle:checked ~ .page-wrapper .footer-phrase {
-    color: #3f3a32;
+    color: #3d382f;
 }
 
 .theme-toggle:checked ~ .page-wrapper footer {
     background: #ffffff;
-    border-top: 1.5px solid rgba(212, 175, 55, 0.35);
+    border-top: 1.5px solid rgba(180, 142, 42, 0.35);
 }
 
 .theme-toggle:checked ~ .page-wrapper .snow-flakes span {
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(212, 175, 55, 0.22) 70%, transparent 100%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(180, 142, 42, 0.22) 70%, transparent 100%);
     box-shadow: none;
 }
 
