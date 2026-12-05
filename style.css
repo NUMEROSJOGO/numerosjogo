@@ -1798,3 +1798,17 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+/* =========================================================
+   SECCIÓN VIP PERMANENTE (TARJETA ÚNICA CENTRADA)
+   ========================================================= */
+.vip-permanente-grid {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    max-width: 410px;
+    margin: 0 auto;
+}
+
+.vip-permanente-grid .vip-flip-wrapper {
+    width: 100%;
+}
